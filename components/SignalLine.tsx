@@ -86,6 +86,8 @@ export default function SignalLine() {
     return Math.min(centerOfScreen, lastNodeTop);
   });
 
+  const gradientHeight = useTransform(dotTop, (val) => Math.max(0, val - 40));
+
   if (prefersReducedMotion) return null;
 
   return (
@@ -105,7 +107,7 @@ export default function SignalLine() {
           className="absolute w-px origin-top"
           style={{
             top: 40,
-            height: useTransform(dotTop, (val) => Math.max(0, val - 40)),
+            height: gradientHeight,
             background: "linear-gradient(to bottom, #5EEAD4, #A78BFA)",
           }}
         />
